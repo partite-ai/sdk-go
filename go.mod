@@ -12,3 +12,6 @@ require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/pmezard/go-difflib v1.0.0 // indirect
 )
+
+// v1.0.0 was published by mistake; v1.0.1 replaces it with a breaking change.
+retract v1.0.0

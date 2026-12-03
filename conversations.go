@@ -770,18 +770,18 @@ var (
 	conversationMeshFieldID           = big.NewInt(1 << 0)
 	conversationMeshFieldVersion      = big.NewInt(1 << 1)
 	conversationMeshFieldVersionLabel = big.NewInt(1 << 2)
-	conversationMeshFieldDraft        = big.NewInt(1 << 3)
+	conversationMeshFieldLatest       = big.NewInt(1 << 3)
 )
 
-// The mesh a conversation runs on, and which of its versions: exactly one of `version`, `version_label` and `draft: true`, so the draft is never used by accident.
+// The mesh a conversation runs on, and which of its versions: exactly one of `version`, `version_label` and `latest: true`, so the latest version is never used by accident.
 type ConversationMesh struct {
 	ID string `json:"id" url:"id"`
 	// The mesh version's number.
 	Version *int `json:"version,omitempty" url:"version,omitempty"`
 	// The label of the mesh version.
 	VersionLabel *string `json:"version_label,omitempty" url:"version_label,omitempty"`
-	// Use the mesh's draft. Must be `true` when given.
-	Draft *bool `json:"draft,omitempty" url:"draft,omitempty"`
+	// Use the mesh's latest version. Must be `true` when given.
+	Latest *bool `json:"latest,omitempty" url:"latest,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -811,11 +811,11 @@ func (c *ConversationMesh) GetVersionLabel() *string {
 	return c.VersionLabel
 }
 
-func (c *ConversationMesh) GetDraft() *bool {
+func (c *ConversationMesh) GetLatest() *bool {
 	if c == nil {
 		return nil
 	}
-	return c.Draft
+	return c.Latest
 }
 
 func (c *ConversationMesh) GetExtraProperties() map[string]interface{} {
@@ -855,11 +855,11 @@ func (c *ConversationMesh) SetVersionLabel(versionLabel *string) {
 	c.require(conversationMeshFieldVersionLabel)
 }
 
-// SetDraft sets the Draft field and marks it as non-optional;
+// SetLatest sets the Latest field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationMesh) SetDraft(draft *bool) {
-	c.Draft = draft
-	c.require(conversationMeshFieldDraft)
+func (c *ConversationMesh) SetLatest(latest *bool) {
+	c.Latest = latest
+	c.require(conversationMeshFieldLatest)
 }
 
 func (c *ConversationMesh) UnmarshalJSON(data []byte) error {

@@ -1538,11 +1538,11 @@ func TestSettersConversationMesh(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetDraft", func(t *testing.T) {
+	t.Run("SetLatest", func(t *testing.T) {
 		obj := &ConversationMesh{}
-		var fernTestValueDraft *bool
-		obj.SetDraft(fernTestValueDraft)
-		assert.Equal(t, fernTestValueDraft, obj.Draft)
+		var fernTestValueLatest *bool
+		obj.SetLatest(fernTestValueLatest)
+		assert.Equal(t, fernTestValueLatest, obj.Latest)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -1638,28 +1638,28 @@ func TestGettersConversationMesh(t *testing.T) {
 		_ = obj.GetVersionLabel() // Should return zero value
 	})
 
-	t.Run("GetDraft", func(t *testing.T) {
+	t.Run("GetLatest", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ConversationMesh{}
 		var expected *bool
-		obj.Draft = expected
+		obj.Latest = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetDraft(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetLatest(), "getter should return the property value")
 	})
 
-	t.Run("GetDraft_NilValue", func(t *testing.T) {
+	t.Run("GetLatest_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ConversationMesh{}
-		obj.Draft = nil
+		obj.Latest = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetDraft(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetLatest(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetDraft_NilReceiver", func(t *testing.T) {
+	t.Run("GetLatest_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ConversationMesh
 		// Should not panic - getters should handle nil receiver gracefully
@@ -1668,7 +1668,7 @@ func TestGettersConversationMesh(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetDraft() // Should return zero value
+		_ = obj.GetLatest() // Should return zero value
 	})
 
 }
@@ -1767,14 +1767,14 @@ func TestSettersMarkExplicitConversationMesh(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetDraft_MarksExplicit", func(t *testing.T) {
+	t.Run("SetLatest_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ConversationMesh{}
-		var fernTestValueDraft *bool
+		var fernTestValueLatest *bool
 
 		// Act
-		obj.SetDraft(fernTestValueDraft)
+		obj.SetLatest(fernTestValueLatest)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

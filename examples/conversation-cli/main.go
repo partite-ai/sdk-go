@@ -6,9 +6,9 @@
 //
 //	conversation-cli <mesh-id>@<version> <intent> <input-json> [<follow-up-input-json>] [--attach <path>]...
 //
-// <version> picks the mesh version: a number is a version number, "draft" is
-// the mesh's draft, and anything else is a version label, e.g. my-mesh@3,
-// my-mesh@draft or my-mesh@prod.
+// <version> picks the mesh version: a number is a version number, "latest" is
+// the mesh's latest version, and anything else is a version label, e.g. my-mesh@3,
+// my-mesh@latest or my-mesh@prod.
 //
 // Files given with --attach are uploaded with the first request. The input
 // message refers to an attachment by its file name using the
@@ -38,8 +38,8 @@ import (
 
 const usage = `usage: conversation-cli <mesh-id>@<version> <intent> <input-json> [<follow-up-input-json>] [--attach <path>]...
 
-  <version> is a version number, draft, or a version label, e.g. my-mesh@3,
-  my-mesh@draft or my-mesh@prod.
+  <version> is a version number, latest, or a version label, e.g. my-mesh@3,
+  my-mesh@latest or my-mesh@prod.
   <input-json> and <follow-up-input-json> must be JSON objects, e.g. '{"question":"hello"}'.
   The follow-up defaults to <input-json>, except when --attach is used: then it is
   required, because attachment:// references only resolve against files uploaded
@@ -67,7 +67,7 @@ func run(argv []string) int {
 	}
 	mesh := parseMesh(args[0])
 	if mesh == nil {
-		fmt.Fprintf(os.Stderr, "invalid mesh: %s (expected <mesh-id>@<version>, e.g. my-mesh@3, my-mesh@draft or my-mesh@prod)\n\n%s\n", args[0], usage)
+		fmt.Fprintf(os.Stderr, "invalid mesh: %s (expected <mesh-id>@<version>, e.g. my-mesh@3, my-mesh@latest or my-mesh@prod)\n\n%s\n", args[0], usage)
 		return 2
 	}
 	intent := args[1]
@@ -244,8 +244,8 @@ var versionNumber = regexp.MustCompile(`^[0-9]+$`)
 
 // parseMesh parses "<mesh-id>@<version>" into the mesh to start the
 // conversation on, or returns nil. The API takes exactly one of a version
-// number, a version label and the draft, so a mesh ID on its own is rejected
-// rather than defaulting to the draft.
+// number, a version label and the latest version, so a mesh ID on its own is rejected
+// rather than defaulting to the latest version.
 func parseMesh(s string) *partiteai.ConversationMesh {
 	at := strings.LastIndex(s, "@")
 	if at < 0 {
@@ -263,8 +263,8 @@ func parseMesh(s string) *partiteai.ConversationMesh {
 			return nil
 		}
 		mesh.Version = partiteai.Int(n)
-	case version == "draft":
-		mesh.Draft = partiteai.Bool(true)
+	case version == "latest":
+		mesh.Latest = partiteai.Bool(true)
 	default:
 		mesh.VersionLabel = partiteai.String(version)
 	}

@@ -25,8 +25,8 @@ go run ./examples/conversation-cli my-mesh-id@prod ask '{"question":"hello"}' '{
 ```
 
 `<version>` picks the mesh version to run on: a number is a version number (`my-mesh@3`),
-`draft` is the mesh's draft (`my-mesh@draft`), and anything else is a version label
-(`my-mesh@prod`). A mesh ID without a version is rejected, as the API never picks the draft by
+`latest` is the mesh's latest version (`my-mesh@latest`), and anything else is a version label
+(`my-mesh@prod`). A mesh ID without a version is rejected, as the API never picks the latest version by
 default.
 
 The input arguments must be JSON objects that match the intent's input schema.
